@@ -7,7 +7,7 @@ using System.IO.Enumeration;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.ServiceProcess;
-using System.Windows.Forms; // for SystemInformation.VirtualScreen
+using System.Windows.Forms; 
 using System.Text;
 using System.Threading.Tasks;
 
@@ -53,7 +53,7 @@ public class ScreenshotWorker : BackgroundService
                 DetectDriveChanges();
 
                 // Application + window checks every 10 seconds
-                if ((DateTime.Now - _lastAppCheck).TotalSeconds >= 10)
+                if ((DateTime.Now - _lastAppCheck).TotalSeconds >= 20)
                 {
                     DetectVisibleApplications();
                     DetectActiveWindowChange();
@@ -70,10 +70,6 @@ public class ScreenshotWorker : BackgroundService
 
         _logger.LogInformation("🔴 Monitoring stopped");
     }
-
-    // ======================
-    // SCREENSHOT CAPTURE
-    // ======================
     private void CaptureScreenshotWithTimestamp()
     {
         try
@@ -97,7 +93,7 @@ public class ScreenshotWorker : BackgroundService
         }
         catch
         {
-            // No log spam for screenshot errors
+           _logger.LogInformation("🔴 something went wrong ...");
         }
     }
 
