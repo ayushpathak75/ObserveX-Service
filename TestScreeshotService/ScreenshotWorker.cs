@@ -7,7 +7,7 @@ using System.IO.Enumeration;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.ServiceProcess;
-using System.Windows.Forms; // for SystemInformation.VirtualScreen
+using System.Windows.Forms; 
 using System.Text;
 using System.Threading.Tasks;
 
@@ -52,8 +52,8 @@ public class ScreenshotWorker : BackgroundService
                 CaptureScreenshotWithTimestamp();
                 DetectDriveChanges();
 
-                // Application + window checks every 10 seconds
-                if ((DateTime.Now - _lastAppCheck).TotalSeconds >= 10)
+                
+                if ((DateTime.Now - _lastAppCheck).TotalSeconds >= 20)
                 {
                     DetectVisibleApplications();
                     DetectActiveWindowChange();
