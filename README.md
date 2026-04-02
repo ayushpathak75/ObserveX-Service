@@ -15,3 +15,6 @@ Track active window changes, including browser tabs.
 Detect USB and external storage connections and removals.
 
 Produce clean, structured logs using Serilog.
+
+
+
