@@ -42,7 +42,7 @@ public class ScreenshotWorker : BackgroundService
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
-        _logger.LogInformation("🟢 Monitoring started | Interval: {Seconds}s | Folder: {Folder}",
+        _logger.LogInformation("Monitoring started | Interval: {Seconds}s | Folder: {Folder}",
             _interval.TotalSeconds, _folder);
 
         while (!stoppingToken.IsCancellationRequested)
@@ -68,7 +68,7 @@ public class ScreenshotWorker : BackgroundService
             await Task.Delay(_interval, stoppingToken);
         }
 
-        _logger.LogInformation("🔴 Monitoring stopped");
+        _logger.LogInformation("Monitoring stopped");
     }
 
     // ======================
@@ -144,7 +144,7 @@ public class ScreenshotWorker : BackgroundService
 
             foreach (var removed in _lastDrives.Except(currentDrives))
             {
-                _logger.LogInformation("💽 USB storage removed: {Letter}", removed);
+                _logger.LogInformation("USB storage removed: {Letter}", removed);
             }
 
             _lastDrives = currentDrives;
@@ -182,12 +182,12 @@ public class ScreenshotWorker : BackgroundService
 
             foreach (var opened in visibleApps.Except(_lastVisibleApps))
             {
-                _logger.LogInformation("🪟 Application opened: {App}", GetFriendlyAppName(opened));
+                _logger.LogInformation("Application opened: {App}", GetFriendlyAppName(opened));
             }
 
             foreach (var closed in _lastVisibleApps.Except(visibleApps))
             {
-                _logger.LogInformation("🪟 Application closed: {App}", GetFriendlyAppName(closed));
+                _logger.LogInformation("Application closed: {App}", GetFriendlyAppName(closed));
             }
 
             _lastVisibleApps = visibleApps;
