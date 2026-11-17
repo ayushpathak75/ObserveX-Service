@@ -4,7 +4,6 @@ using TestScreeshotService;
 
 var builder = Host.CreateApplicationBuilder(args);
 
-// bootstrap Serilog from appsettings.json
 Log.Logger = new LoggerConfiguration()
     .ReadFrom.Configuration(builder.Configuration)
     .Enrich.FromLogContext()
